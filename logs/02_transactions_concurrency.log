@@ -1,0 +1,49 @@
+CREATE PROCEDURE
+CREATE PROCEDURE
+UPDATE 1
+   branch_name   | product_name | qty_on_hand 
+-----------------+--------------+-------------
+ Karachi Central | Mobile Alpha |           1
+(1 row)
+
+ pid | state | wait_event_type | blocked_by | last_query 
+-----+-------+-----------------+------------+------------
+(0 rows)
+
+ stock_left 
+------------
+          1
+(1 row)
+
+ order_id | customer_id | branch_id | status | total_amount | order_date 
+----------+-------------+-----------+--------+--------------+------------
+(0 rows)
+
+UPDATE 1
+psql:sql/02_transactions_concurrency.sql:147: ERROR:  Order rejected: only 3 unit(s) of product 5 left at branch 2
+CONTEXT:  PL/pgSQL function central.place_order(integer,integer,integer,integer,character varying,integer) line 23 at RAISE
+ qty_on_hand 
+-------------
+           3
+(1 row)
+
+BEGIN
+psql:sql/02_transactions_concurrency.sql:152: NOTICE:  Order 3001 placed. Stock left: 2
+ p_order_id 
+------------
+       3001
+(1 row)
+
+ qty_on_hand 
+-------------
+           2
+(1 row)
+
+ROLLBACK
+ qty_on_hand 
+-------------
+           3
+(1 row)
+
+psql:sql/02_transactions_concurrency.sql:158: ERROR:  new row for relation "inventory" violates check constraint "inventory_qty_on_hand_check"
+DETAIL:  Failing row contains (SOUTH, 2, 5, -97, 10).

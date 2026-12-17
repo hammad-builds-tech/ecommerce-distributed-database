@@ -1,0 +1,314 @@
+Documents inserted: 120
+
+--- R1: one full document (shows nested/optional fields)
+{
+  _id: ObjectId('6b23405d7cac8865b5fa51dc'),
+  customer_id: 17,
+  product_id: 10,
+  branch_id: 3,
+  rating: 1,
+  review_text: 'Wrong item received, refund still pending.',
+  review_date: ISODate('2026-05-08T00:00:00.000Z'),
+  verified_purchase: false,
+  tags: [
+    'good packaging',
+    'size issue'
+  ],
+  images: [
+    {
+      url: 'https://cdn.shop.pk/reviews/4.jpg',
+      caption: 'Customer photo'
+    }
+  ],
+  seller_reply: {
+    text: 'Sorry for the trouble, our team will contact you.',
+    replied_on: ISODate('2026-05-10T00:00:00.000Z')
+  }
+}
+
+--- R2: 5-star verified reviews of product 1-10, newest first
+[
+  {
+    customer_id: 292,
+    product_id: 5,
+    rating: 5,
+    review_text: 'Fast delivery and great quality, highly recommended!',
+    review_date: ISODate('2026-11-18T00:00:00.000Z')
+  },
+  {
+    customer_id: 198,
+    product_id: 7,
+    rating: 5,
+    review_text: 'Fast delivery and great quality, highly recommended!',
+    review_date: ISODate('2026-10-09T00:00:00.000Z')
+  },
+  {
+    customer_id: 254,
+    product_id: 5,
+    rating: 5,
+    review_text: 'Fast delivery and great quality, highly recommended!',
+    review_date: ISODate('2026-06-20T00:00:00.000Z')
+  },
+  {
+    customer_id: 145,
+    product_id: 9,
+    rating: 5,
+    review_text: 'Very happy with this purchase, worth every rupee.',
+    review_date: ISODate('2026-06-19T00:00:00.000Z')
+  },
+  {
+    customer_id: 101,
+    product_id: 1,
+    rating: 5,
+    review_text: 'Original product, packing was perfect.',
+    review_date: ISODate('2026-05-20T00:00:00.000Z')
+  }
+]
+
+--- R3: reviews tagged 'late delivery'
+[
+  {
+    product_id: 20,
+    rating: 4,
+    tags: [
+      'value for money',
+      'late delivery'
+    ]
+  },
+  {
+    product_id: 5,
+    rating: 5,
+    tags: [
+      'late delivery',
+      'value for money'
+    ]
+  },
+  {
+    product_id: 25,
+    rating: 2,
+    tags: [
+      'value for money',
+      'late delivery'
+    ]
+  },
+  {
+    product_id: 1,
+    rating: 5,
+    tags: [
+      'good packaging',
+      'late delivery'
+    ]
+  },
+  {
+    product_id: 54,
+    rating: 5,
+    tags: [
+      'sale purchase',
+      'late delivery'
+    ]
+  },
+  {
+    product_id: 59,
+    rating: 3,
+    tags: [
+      'late delivery',
+      'good packaging'
+    ]
+  },
+  {
+    product_id: 17,
+    rating: 4,
+    tags: [
+      'sale purchase',
+      'late delivery'
+    ]
+  },
+  {
+    product_id: 28,
+    rating: 4,
+    tags: [
+      'late delivery',
+      'battery life'
+    ]
+  },
+  {
+    product_id: 25,
+    rating: 3,
+    tags: [
+      'late delivery',
+      'good packaging'
+    ]
+  },
+  {
+    product_id: 27,
+    rating: 4,
+    tags: [
+      'fast delivery',
+      'late delivery'
+    ]
+  },
+  {
+    product_id: 9,
+    rating: 5,
+    tags: [
+      'late delivery',
+      'battery life'
+    ]
+  },
+  {
+    product_id: 44,
+    rating: 4,
+    tags: [
+      'late delivery',
+      'battery life'
+    ]
+  },
+  {
+    product_id: 55,
+    rating: 4,
+    tags: [
+      'late delivery',
+      'size issue'
+    ]
+  },
+  {
+    product_id: 40,
+    rating: 3,
+    tags: [
+      'original',
+      'late delivery'
+    ]
+  },
+  {
+    product_id: 2,
+    rating: 1,
+    tags: [
+      'original',
+      'late delivery'
+    ]
+  },
+  {
+    product_id: 4,
+    rating: 4,
+    tags: [
+      'late delivery',
+      'size issue'
+    ]
+  },
+  {
+    product_id: 34,
+    rating: 4,
+    tags: [
+      'late delivery',
+      'good packaging'
+    ]
+  }
+]
+
+--- R4: text search for 'refund'
+[
+  {
+    customer_id: 100,
+    review_text: 'Wrong item received, refund still pending.'
+  },
+  {
+    customer_id: 263,
+    review_text: 'Wrong item received, refund still pending.'
+  },
+  {
+    customer_id: 23,
+    review_text: 'Wrong item received, refund still pending.'
+  },
+  {
+    customer_id: 17,
+    review_text: 'Wrong item received, refund still pending.'
+  }
+]
+
+--- R5: average rating per product (top 5 with at least 3 reviews)
+[
+  {
+    reviews: 3,
+    product_id: 9,
+    avg_rating: 5
+  },
+  {
+    reviews: 3,
+    product_id: 5,
+    avg_rating: 5
+  },
+  {
+    reviews: 4,
+    product_id: 30,
+    avg_rating: 4.75
+  },
+  {
+    reviews: 5,
+    product_id: 19,
+    avg_rating: 4.6
+  },
+  {
+    reviews: 4,
+    product_id: 52,
+    avg_rating: 4.25
+  }
+]
+
+--- R6: rating distribution
+[
+  {
+    _id: 5,
+    count: 45
+  },
+  {
+    _id: 4,
+    count: 40
+  },
+  {
+    _id: 3,
+    count: 16
+  },
+  {
+    _id: 2,
+    count: 11
+  },
+  {
+    _id: 1,
+    count: 8
+  }
+]
+
+--- U1: seller replies to every 1-star review that has no reply yet
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+
+--- U2: a customer marks one review as helpful (+1 vote)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+--- U3: validator blocks an invalid rating (should print an error)
+Rejected by validator: Plan executor error during update :: caused by :: Document failed validation
+
+--- D1: remove unverified reviews written before 1 June 2025 (moderation clean-up)
+{
+  acknowledged: true,
+  deletedCount: 3
+}
+
+--- D2: delete one specific review
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+Documents left: 116

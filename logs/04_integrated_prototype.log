@@ -1,0 +1,100 @@
+                                     QUERY PLAN                                      
+-------------------------------------------------------------------------------------
+ Aggregate (actual time=1.340..1.341 rows=1.00 loops=1)
+   Output: count(*), sum(orders.total_amount)
+   Buffers: shared hit=36
+   ->  Seq Scan on south_node.orders (actual time=0.120..0.794 rows=1825.00 loops=1)
+         Output: orders.total_amount
+         Filter: ((orders.region)::text = 'SOUTH'::text)
+         Buffers: shared hit=36
+ Planning:
+   Buffers: shared hit=248
+ Planning Time: 2.081 ms
+ Execution Time: 1.421 ms
+(11 rows)
+
+SET
+   branch_name   | product_name | qty_on_hand 
+-----------------+--------------+-------------
+ Karachi Clifton | Laptop Alpha |          39
+ Karachi Clifton | Laptop Nova  |          10
+ Karachi Clifton | Laptop Prime |          31
+ Karachi Clifton | Laptop Max   |          20
+ Karachi Clifton | Laptop Lite  |          61
+(5 rows)
+
+RESET
+SET
+psql:sql/04_integrated_prototype.sql:27: NOTICE:  Order 3003 placed. Stock left: 9
+ p_order_id 
+------------
+       3003
+(1 row)
+
+psql:sql/04_integrated_prototype.sql:28: NOTICE:  Order 3004 placed. Stock left: 8
+ p_order_id 
+------------
+       3004
+(1 row)
+
+RESET
+ order_id | customer_id | total_amount | quantity |   paid    |  method   
+----------+-------------+--------------+----------+-----------+-----------
+     3003 |          40 |    161969.00 |        1 | 161969.00 | EASYPAISA
+     3004 |          41 |    161969.00 |        1 | 161969.00 | CARD
+(2 rows)
+
+ qty_on_hand 
+-------------
+           8
+(1 row)
+
+SET
+ karachi_orders_visible_to_lahore 
+----------------------------------
+                                0
+(1 row)
+
+RESET
+UPDATE 1
+        node        | unit_price 
+--------------------+------------
+ central            |  162969.00
+ south copy (stale) |  161969.00
+(2 rows)
+
+REFRESH MATERIALIZED VIEW
+REFRESH MATERIALIZED VIEW
+        node         | unit_price 
+---------------------+------------
+ central             |  162969.00
+ south copy (synced) |  162969.00
+(2 rows)
+
+UPDATE 1
+psql:sql/04_integrated_prototype.sql:65: NOTICE:  Order 3005 placed. Stock left: 20
+ p_order_id 
+------------
+       3005
+(1 row)
+
+psql:sql/04_integrated_prototype.sql:69: ERROR:  Order rejected: NORTH node is offline, please retry later
+CONTEXT:  PL/pgSQL function central.place_order(integer,integer,integer,integer,character varying,integer) line 11 at RAISE
+ region | orders |   revenue    
+--------+--------+--------------
+ SOUTH  |   1828 | 118101737.00
+(1 row)
+
+UPDATE 1
+psql:sql/04_integrated_prototype.sql:79: NOTICE:  Order 3006 placed. Stock left: 37
+ p_order_id 
+------------
+       3006
+(1 row)
+
+ region | orders |   revenue    
+--------+--------+--------------
+ NORTH  |   1177 |  75392705.00
+ SOUTH  |   1828 | 118101737.00
+(2 rows)
+

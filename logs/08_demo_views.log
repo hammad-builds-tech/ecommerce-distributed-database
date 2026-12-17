@@ -1,0 +1,44 @@
+psql:sql/08_demo_views.sql:15: NOTICE:  schema "ccp_outputs" does not exist, skipping
+DROP SCHEMA
+CREATE SCHEMA
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+GRANT
+GRANT
+          view_name          |                                                    description                                                    
+-----------------------------+-------------------------------------------------------------------------------------------------------------------
+ t1_row_counts_per_node      | Task 1 - file 01_schema_and_data.sql: row count of each table per node (central / south_node / north_node).
+ t3_privileges_summary       | Task 3 - file 03_security_integrity.sql: privileges of branch_staff and management.
+ t4_orders_per_region_online | Task 4 - file 04_integrated_prototype.sql, STEP 7c: Head Office report showing only regions whose node is online.
+ t6_etl_log                  | Task 6 - file 06_warehouse_etl.sql: last ETL run (rows loaded per step).
+ t6_orphan_and_bad_rows      | Task 6 - file 06_warehouse_etl.sql, V3+V4: orphan fact rows and bad measure rows (both should be 0).
+ t6_validation               | Task 6 - file 06_warehouse_etl.sql, V1+V2: source vs warehouse row count, total sales and distinct orders.
+ t7_q1_monthly_branch_sales  | Task 7 - file 07_analytics_queries.sql, Q1: monthly sales of each branch in 2026.
+ t7_q2_category_revenue      | Task 7 - file 07_analytics_queries.sql, Q2: revenue, profit and share of each product category.
+ t7_q3_branch_ranking_growth | Task 7 - file 07_analytics_queries.sql, Q3: branch ranking for 2026 with growth over 2025 (Jan-Nov).
+ t7_q4_sale_events           | Task 7 - file 07_analytics_queries.sql, Q4: sale events vs normal days.
+(10 rows)
+

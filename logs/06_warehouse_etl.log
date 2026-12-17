@@ -1,0 +1,40 @@
+psql:sql/06_warehouse_etl.sql:14: NOTICE:  schema "dw" does not exist, skipping
+DROP SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE PROCEDURE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+GRANT
+GRANT
+CALL
+    step     | rows_loaded |           run_at           
+-------------+-------------+----------------------------
+ fact_sales  |        5537 | 2026-12-17 06:52:26.816595
+ dim_branch  |           6 | 2026-12-17 06:52:26.816595
+ dim_product |          60 | 2026-12-17 06:52:26.816595
+ dim_date    |         714 | 2026-12-17 06:52:26.816595
+(4 rows)
+
+    check_name    | source_value | warehouse_value 
+------------------+--------------+-----------------
+ Row count        |         5537 |            5537
+ Total sales (Rs) | 177977436.00 |    177977436.00
+ Distinct orders  |         2786 |            2786
+(3 rows)
+
+ orphan_fact_rows 
+------------------
+                0
+(1 row)
+
+ bad_measure_rows 
+------------------
+                0
+(1 row)
+

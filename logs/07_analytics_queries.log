@@ -1,0 +1,101 @@
+ month_no | month_name |     branch_name     | orders |  sales_rs  
+----------+------------+---------------------+--------+------------
+        1 | January    | Karachi Clifton     |     27 | 2279531.00
+        1 | January    | Hyderabad Qasimabad |     24 | 1934812.00
+        1 | January    | Lahore DHA          |     23 | 1860396.00
+        1 | January    | Islamabad F-7       |     23 | 1753709.00
+        1 | January    | Lahore Gulberg      |     20 | 1394808.00
+        1 | January    | Karachi Central     |     18 | 1104470.00
+        2 | February   | Karachi Clifton     |     27 | 1617881.00
+        2 | February   | Karachi Central     |     12 | 1316477.00
+        2 | February   | Lahore Gulberg      |     10 |  971343.00
+        2 | February   | Hyderabad Qasimabad |     15 |  964461.00
+        2 | February   | Lahore DHA          |     11 |  614461.00
+        2 | February   | Islamabad F-7       |     10 |  397296.00
+        3 | March      | Karachi Central     |     29 | 2076574.00
+        3 | March      | Hyderabad Qasimabad |     34 | 1852477.00
+        3 | March      | Lahore Gulberg      |     26 | 1790997.00
+        3 | March      | Lahore DHA          |     27 | 1712438.00
+        3 | March      | Karachi Clifton     |     30 | 1510191.00
+        3 | March      | Islamabad F-7       |     14 |  723691.00
+        4 | April      | Hyderabad Qasimabad |     20 | 1619128.00
+        4 | April      | Karachi Central     |     24 | 1445871.00
+        4 | April      | Karachi Clifton     |     27 | 1431709.00
+        4 | April      | Lahore Gulberg      |     13 |  642212.00
+        4 | April      | Lahore DHA          |     10 |  473624.00
+        4 | April      | Islamabad F-7       |     10 |  442024.00
+        5 | May        | Karachi Central     |     29 | 1943715.00
+        5 | May        | Lahore Gulberg      |     16 | 1537907.00
+        5 | May        | Hyderabad Qasimabad |     20 | 1479008.00
+        5 | May        | Karachi Clifton     |     22 | 1341691.00
+        5 | May        | Islamabad F-7       |     17 | 1060332.00
+        5 | May        | Lahore DHA          |     18 |  856323.00
+        6 | June       | Karachi Central     |     30 | 1785935.00
+        6 | June       | Karachi Clifton     |     27 | 1780311.00
+        6 | June       | Hyderabad Qasimabad |     26 | 1774156.00
+        6 | June       | Islamabad F-7       |     15 | 1247240.00
+        6 | June       | Lahore Gulberg      |     17 | 1128661.00
+        6 | June       | Lahore DHA          |     17 |  842981.00
+        7 | July       | Hyderabad Qasimabad |     19 | 1814390.00
+        7 | July       | Karachi Central     |     29 | 1768465.00
+        7 | July       | Karachi Clifton     |     30 | 1648993.00
+        7 | July       | Lahore DHA          |     18 |  748548.00
+        7 | July       | Islamabad F-7       |     14 |  730104.00
+        7 | July       | Lahore Gulberg      |     15 |  657865.00
+        8 | August     | Hyderabad Qasimabad |     27 | 1974318.00
+        8 | August     | Karachi Clifton     |     30 | 1754290.00
+        8 | August     | Lahore Gulberg      |     19 | 1368457.00
+        8 | August     | Karachi Central     |     24 | 1062765.00
+        8 | August     | Islamabad F-7       |     12 |  382069.00
+        8 | August     | Lahore DHA          |      8 |  229571.00
+        9 | September  | Lahore DHA          |     22 | 2201123.00
+        9 | September  | Karachi Clifton     |     28 | 1724944.00
+        9 | September  | Karachi Central     |     19 | 1255674.00
+        9 | September  | Islamabad F-7       |     16 | 1101082.00
+        9 | September  | Hyderabad Qasimabad |     15 |  812226.00
+        9 | September  | Lahore Gulberg      |     19 |  781386.00
+       10 | October    | Hyderabad Qasimabad |     30 | 1797159.00
+       10 | October    | Karachi Clifton     |     26 | 1255967.00
+       10 | October    | Karachi Central     |     12 | 1129761.00
+       10 | October    | Islamabad F-7       |     20 | 1036693.00
+       10 | October    | Lahore DHA          |     17 |  976533.00
+       10 | October    | Lahore Gulberg      |     18 |  718197.00
+       11 | November   | Hyderabad Qasimabad |     62 | 4167579.00
+       11 | November   | Karachi Central     |     67 | 3943738.00
+       11 | November   | Islamabad F-7       |     40 | 2861504.00
+       11 | November   | Karachi Clifton     |     43 | 2824450.00
+       11 | November   | Lahore DHA          |     31 | 2284705.00
+       11 | November   | Lahore Gulberg      |     38 | 2061395.00
+       12 | December   | Karachi Clifton     |      3 |  343017.00
+       12 | December   | Karachi Central     |      1 |   66719.00
+       12 | December   | Lahore Gulberg      |      1 |   66719.00
+(69 rows)
+
+  category_name  | units_sold | revenue_rs  |  profit_rs  | revenue_share_pct 
+-----------------+------------+-------------+-------------+-------------------
+ Laptops         |        883 | 98389347.00 | 24597336.75 |              55.3
+ Mobiles         |       1180 | 36405150.00 |  9101287.50 |              20.5
+ Home Appliances |        928 | 35853382.00 |  8963345.50 |              20.1
+ Fashion         |       1898 |  3846562.00 |   961640.50 |               2.2
+ Health & Beauty |       1940 |  2520900.00 |   630225.00 |               1.4
+ Groceries       |       1825 |   962095.00 |   240523.75 |               0.5
+(6 rows)
+
+     branch_name     | region | sales_2025  | sales_2026  | growth_pct | rank_2026 
+---------------------+--------+-------------+-------------+------------+-----------
+ Hyderabad Qasimabad | SOUTH  | 14456070.00 | 20189714.00 |       39.7 |         1
+ Karachi Clifton     | SOUTH  | 15343135.00 | 19169958.00 |       24.9 |         2
+ Karachi Central     | SOUTH  | 13596144.00 | 18833445.00 |       38.5 |         3
+ Lahore Gulberg      | NORTH  | 10294419.00 | 13053228.00 |       26.8 |         4
+ Lahore DHA          | NORTH  |  9713266.00 | 12800703.00 |       31.8 |         5
+ Islamabad F-7       | NORTH  |  9318186.00 | 11735744.00 |       25.9 |         6
+(6 rows)
+
+  sale_event  | days | total_sales_rs | avg_sales_per_day_rs 
+--------------+------+----------------+----------------------
+ 11.11        |    2 |     7930558.00 |              3965279
+ White Friday |    2 |     7233929.00 |              3616965
+ Eid ul Fitr  |    2 |     7213671.00 |              3606836
+ Normal day   |  655 |   155599278.00 |               237556
+(4 rows)
+

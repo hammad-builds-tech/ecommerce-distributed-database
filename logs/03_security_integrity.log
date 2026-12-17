@@ -1,0 +1,116 @@
+DO
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+psql:sql/03_security_integrity.sql:34: NOTICE:  table "staff_assignment" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+INSERT 0 2
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+ALTER PROCEDURE
+REVOKE
+REVOKE
+GRANT
+GRANT
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+psql:sql/03_security_integrity.sql:87: NOTICE:  table "price_audit" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+   grantee    |          object          | privileges 
+--------------+--------------------------+------------
+ branch_staff | central.branches         | SELECT
+ branch_staff | central.categories       | SELECT
+ branch_staff | central.inventory        | SELECT
+ branch_staff | central.order_items      | SELECT
+ branch_staff | central.orders           | SELECT
+ branch_staff | central.staff_assignment | SELECT
+ management   | central.branches         | SELECT
+ management   | central.categories       | SELECT
+ management   | central.customers        | SELECT
+ management   | central.inventory        | SELECT
+ management   | central.node_status      | SELECT
+ management   | central.order_items      | SELECT
+ management   | central.orders           | SELECT
+ management   | central.payments         | SELECT
+ management   | central.products         | SELECT
+ management   | central.staff_assignment | SELECT
+(16 rows)
+
+SET
+ region | orders_visible 
+--------+----------------
+ SOUTH  |           1824
+(1 row)
+
+RESET
+SET
+ region | orders_visible 
+--------+----------------
+ NORTH  |           1176
+(1 row)
+
+RESET
+SET
+ region | orders_visible 
+--------+----------------
+ NORTH  |           1176
+ SOUTH  |           1824
+(2 rows)
+
+RESET
+SET
+ customer_id |    full_name    |   city    
+-------------+-----------------+-----------
+           1 | Ayesha Siddiqui | Lahore
+           2 | Ali Malik       | Lahore
+           3 | Sana Siddiqui   | Hyderabad
+(3 rows)
+
+psql:sql/03_security_integrity.sql:139: ERROR:  permission denied for table customers
+RESET
+SET
+psql:sql/03_security_integrity.sql:144: ERROR:  permission denied for table payments
+RESET
+SET
+psql:sql/03_security_integrity.sql:149: ERROR:  permission denied for table products
+RESET
+SET
+psql:sql/03_security_integrity.sql:154: ERROR:  permission denied for table orders
+RESET
+SET
+psql:sql/03_security_integrity.sql:159: NOTICE:  Order 3002 placed. Stock left: 5
+ p_order_id 
+------------
+       3002
+(1 row)
+
+RESET
+psql:sql/03_security_integrity.sql:164: ERROR:  insert or update on table "inventory" violates foreign key constraint "inventory_branch_id_region_fkey"
+DETAIL:  Key (branch_id, region)=(1, NORTH) is not present in table "branches".
+psql:sql/03_security_integrity.sql:168: ERROR:  new row for relation "products" violates check constraint "products_check"
+DETAIL:  Failing row contains (1, Mobile Alpha, 1, 100.00, 14511.75).
+psql:sql/03_security_integrity.sql:173: ERROR:  duplicate key value violates unique constraint "customers_email_key"
+DETAIL:  Key (email)=(ayesha.siddiqui1@mail.pk) already exists.
+UPDATE 1
+ audit_id | product_id | old_price | new_price | changed_by |         changed_at         
+----------+------------+-----------+-----------+------------+----------------------------
+        1 |          3 |  45919.00 |  46419.00 | postgres   | 2026-12-17 06:52:26.351281
+(1 row)
+

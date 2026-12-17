@@ -1,0 +1,95 @@
+psql:sql/01_schema_and_data.sql:20: NOTICE:  drop cascades to 34 other objects
+DETAIL:  drop cascades to table central.branches
+drop cascades to table central.customers
+drop cascades to table central.categories
+drop cascades to table central.products
+drop cascades to table central.inventory
+drop cascades to table central.orders
+drop cascades to table central.order_items
+drop cascades to table central.payments
+drop cascades to table central.node_status
+drop cascades to sequence central.order_id_seq
+drop cascades to sequence central.payment_id_seq
+drop cascades to function central.place_order(integer,integer,integer,integer,character varying,integer)
+drop cascades to function central.place_order_unsafe(integer,integer,integer,integer,character varying,integer)
+drop cascades to table central.staff_assignment
+drop cascades to table central.price_audit
+drop cascades to function central.log_price_change()
+drop cascades to materialized view north_node.products_replica
+drop cascades to materialized view south_node.products_replica
+drop cascades to table dw.dim_date
+drop cascades to table dw.dim_product
+drop cascades to table dw.dim_branch
+drop cascades to table dw.fact_sales
+drop cascades to table dw.etl_log
+drop cascades to function dw.run_etl()
+drop cascades to view ccp_outputs.t1_row_counts_per_node
+drop cascades to view ccp_outputs.t3_privileges_summary
+drop cascades to view ccp_outputs.t4_orders_per_region_online
+drop cascades to view ccp_outputs.t6_etl_log
+drop cascades to view ccp_outputs.t6_validation
+drop cascades to view ccp_outputs.t6_orphan_and_bad_rows
+drop cascades to view ccp_outputs.t7_q1_monthly_branch_sales
+drop cascades to view ccp_outputs.t7_q2_category_revenue
+drop cascades to view ccp_outputs.t7_q3_branch_ranking_growth
+drop cascades to view ccp_outputs.t7_q4_sale_events
+DROP SCHEMA
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+CREATE SEQUENCE
+CREATE SEQUENCE
+CREATE INDEX
+CREATE INDEX
+ setseed 
+---------
+ 
+(1 row)
+
+INSERT 0 6
+INSERT 0 6
+INSERT 0 60
+INSERT 0 300
+INSERT 0 360
+INSERT 0 3000
+INSERT 0 5979
+UPDATE 3000
+INSERT 0 2781
+SELECT 60
+SELECT 60
+ANALYZE
+    table_name    |      stored_in      | row_count 
+------------------+---------------------+-----------
+ branches         | central (shared)    |         6
+ customers        | central (shared)    |       300
+ products         | central (master)    |        60
+ products_replica | south_node (copy)   |        60
+ products_replica | north_node (copy)   |        60
+ inventory        | south_node fragment |       180
+ inventory        | north_node fragment |       180
+ orders           | south_node fragment |      1824
+ orders           | north_node fragment |      1176
+ order_items      | south_node fragment |      3641
+ order_items      | north_node fragment |      2338
+ payments         | south_node fragment |      1678
+ payments         | north_node fragment |      1103
+(13 rows)
+
